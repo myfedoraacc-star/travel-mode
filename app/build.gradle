@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.myfedoraacc.travelmode'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.myfedoraacc.travelmode'
+        minSdk 26
+        targetSdk 35
+        // Each GitHub Actions run gets a higher version, so new APKs install as updates.
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    signingConfigs {
+        release {
+            // A fixed key so every new build installs over the old one.
+            storeFile file('travelmode.keystore')
+            storePassword 'travelmode'
+            keyAlias 'travelmode'
+            keyPassword 'travelmode'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

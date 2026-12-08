@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Travel Mode</string>
+    <string name="a11y_summary">Press the accessibility button to open Travel Mode</string>
+    <string name="a11y_desc">Press the accessibility button to open Travel Mode: a black, distraction-free space with flashcards, notes and motion cues against car sickness. This service does not read your screen or collect any data.</string>
+</resources>
